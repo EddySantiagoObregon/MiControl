@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ goal ? 'Editar Meta' : 'Nueva Meta' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content">
+  <div class="modal-container">
+    <ion-item>
+      <ion-label position="stacked">Nombre *</ion-label>
+      <ion-input [(ngModel)]="nombre" placeholder="Nombre de la meta"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Tipo *</ion-label>
+      <ion-select [(ngModel)]="tipo">
+        <ion-select-option value="ahorro">Ahorro</ion-select-option>
+        <ion-select-option value="gasto">Límite de Gasto</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Monto Objetivo *</ion-label>
+      <ion-input 
+        type="number" 
+        [(ngModel)]="montoObjetivo" 
+        placeholder="0"
+        min="0">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Fecha Límite *</ion-label>
+      <ion-input 
+        type="date" 
+        [(ngModel)]="fechaLimite"
+        [min]="minDate">
+      </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="guardar()" class="save-button">
+      Guardar
+    </ion-button>
+  </div>
+</ion-content>
+

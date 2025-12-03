@@ -1,0 +1,8 @@
+{
+  "name": "micontrol",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
+

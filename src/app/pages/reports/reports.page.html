@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Reportes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="reports-content">
+  <div class="reports-container">
+    <!-- Balance Mensual -->
+    <ion-card class="balance-card">
+      <ion-card-header>
+        <ion-card-title>Balance Mensual</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="balance-items">
+          <div class="balance-item">
+            <span class="balance-label">Ingresos:</span>
+            <span class="balance-value income">{{ formatCurrency(balanceMensual.ingresos) }}</span>
+          </div>
+          <div class="balance-item">
+            <span class="balance-label">Egresos:</span>
+            <span class="balance-value expense">{{ formatCurrency(balanceMensual.egresos) }}</span>
+          </div>
+          <div class="balance-item">
+            <span class="balance-label">Balance:</span>
+            <span class="balance-value" [class.positive]="balanceMensual.balance >= 0" [class.negative]="balanceMensual.balance < 0">
+              {{ formatCurrency(balanceMensual.balance) }}
+            </span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Gráfico de Líneas -->
+    <ion-card class="chart-card">
+      <ion-card-header>
+        <ion-card-title>Evolución Mensual (Últimos 6 meses)</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="chart-wrapper">
+          <canvas #lineChartCanvas></canvas>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Gráfico de Barras -->
+    <ion-card class="chart-card">
+      <ion-card-header>
+        <ion-card-title>Gastos por Categoría</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="chart-wrapper">
+          <canvas #barChartCanvas></canvas>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Gráfico Circular -->
+    <ion-card class="chart-card">
+      <ion-card-header>
+        <ion-card-title>Distribución de Gastos</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="chart-wrapper">
+          <canvas #pieChartCanvas></canvas>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+

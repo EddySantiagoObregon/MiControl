@@ -1,0 +1,65 @@
+.reports-content {
+  --background: #f5f5f0;
+}
+
+.reports-container {
+  padding: 20px;
+}
+
+.balance-card {
+  --background: #ffffff;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.balance-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.balance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #666666;
+}
+
+.balance-value {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.balance-value.income {
+  color: #2dd36f;
+}
+
+.balance-value.expense {
+  color: #eb445a;
+}
+
+.balance-value.positive {
+  color: #2dd36f;
+}
+
+.balance-value.negative {
+  color: #eb445a;
+}
+
+.chart-card {
+  --background: #ffffff;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+

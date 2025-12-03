@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Categorías</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="agregarCategoria()">
+        <ion-icon name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="categories-content">
+  <div class="categories-container">
+    <div class="filter-section">
+      <ion-segment [(ngModel)]="tipoFiltro" (ionChange)="onTipoFiltroChange()">
+        <ion-segment-button value="todos">
+          <ion-label>Todos</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="ingreso">
+          <ion-label>Ingresos</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="egreso">
+          <ion-label>Egresos</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <div class="categories-list">
+      <ion-card *ngFor="let categoria of categoriasFiltradas" class="category-card">
+        <ion-card-header>
+          <ion-card-title>{{ categoria.nombre }}</ion-card-title>
+          <ion-card-subtitle>
+            Tipo: {{ categoria.tipo === 'ingreso' ? 'Ingreso' : 'Egreso' }}
+          </ion-card-subtitle>
+        </ion-card-header>
+        
+        <ion-card-content *ngIf="categoria.subcategorias && categoria.subcategorias.length > 0">
+          <h4>Subcategorías:</h4>
+          <ion-chip *ngFor="let subcat of categoria.subcategorias" color="primary">
+            {{ subcat }}
+          </ion-chip>
+        </ion-card-content>
+
+        <ion-card-content>
+          <ion-buttons>
+            <ion-button fill="clear" (click)="editarCategoria(categoria)">
+              <ion-icon name="create-outline"></ion-icon>
+              Editar
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="eliminarCategoria(categoria)">
+              <ion-icon name="trash-outline"></ion-icon>
+              Eliminar
+            </ion-button>
+          </ion-buttons>
+        </ion-card-content>
+      </ion-card>
+
+      <div *ngIf="categoriasFiltradas.length === 0" class="empty-state">
+        <ion-icon name="folder-outline" class="empty-icon"></ion-icon>
+        <p>No hay categorías registradas</p>
+        <ion-button (click)="agregarCategoria()">Agregar categoría</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+

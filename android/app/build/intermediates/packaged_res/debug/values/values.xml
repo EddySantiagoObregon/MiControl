@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorAccent">#ff6600</color>
+    <color name="colorPrimary">#ff6600</color>
+    <color name="colorPrimaryDark">#e05a00</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <string name="app_name">MiControl</string>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">#ff6600</item>
+        <item name="colorPrimaryDark">#e05a00</item>
+        <item name="colorAccent">#ff6600</item>
+    </style>
+</resources>

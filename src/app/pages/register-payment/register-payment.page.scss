@@ -1,0 +1,93 @@
+.register-payment-content {
+  --background: #f5f5f0;
+}
+
+.register-payment-container {
+  padding: 20px;
+}
+
+.payment-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.payment-icon {
+  font-size: 80px;
+  color: var(--ion-color-primary);
+  margin-bottom: 10px;
+}
+
+.payment-title {
+  color: #000000;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.payment-form {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.tipo-pago-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tipo-pago-btn {
+  --border-color: #cccccc;
+  --color: #000000;
+  --border-width: 1px;
+  --border-radius: 5px;
+  width: 100%;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.tipo-pago-btn.selected {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+  --border-color: var(--ion-color-primary);
+}
+
+.form-field {
+  margin-bottom: 20px;
+}
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.input-item {
+  --background: #ffffff;
+  --border-radius: 5px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+}
+
+.register-btn {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+  margin-top: 20px;
+  height: 50px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 5px;
+}
+

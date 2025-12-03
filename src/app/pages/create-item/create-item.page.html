@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear nuevo item</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="create-item-content">
+  <div class="create-item-container">
+    <h2 class="page-title">Nuevo Item</h2>
+
+    <div class="form-container">
+      <ion-item class="form-item">
+        <ion-label position="stacked">Tipo *</ion-label>
+        <ion-select [(ngModel)]="tipo" (ionChange)="onTipoChange()">
+          <ion-select-option value="ingreso">Ingreso</ion-select-option>
+          <ion-select-option value="egreso">Egreso</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Categoría *</ion-label>
+        <ion-select [(ngModel)]="categoriaSeleccionada" [disabled]="!tipo">
+          <ion-select-option *ngFor="let cat of categoriasFiltered" [value]="cat.nombre">
+            {{ cat.nombre }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="form-item" *ngIf="subcategoriasFiltered.length > 0">
+        <ion-label position="stacked">Subcategoría</ion-label>
+        <ion-select [(ngModel)]="subcategoriaSeleccionada">
+          <ion-select-option *ngFor="let subcat of subcategoriasFiltered" [value]="subcat">
+            {{ subcat }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Monto *</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="monto"
+          placeholder="0"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Descripción *</ion-label>
+        <ion-textarea
+          [(ngModel)]="descripcion"
+          placeholder="Descripción del item..."
+          rows="3"
+        ></ion-textarea>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Fecha</ion-label>
+        <ion-datetime
+          [(ngModel)]="fecha"
+          displayFormat="DD/MM/YYYY"
+          min="2020-01-01"
+          max="2050-12-31"
+        ></ion-datetime>
+      </ion-item>
+
+      <ion-button expand="block" class="save-btn" (click)="guardar()">
+        Guardar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+

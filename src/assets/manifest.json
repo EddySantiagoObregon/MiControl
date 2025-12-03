@@ -1,0 +1,11 @@
+{
+  "name": "MiControl",
+  "short_name": "MiControl",
+  "description": "Aplicación de gestión financiera personal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f0",
+  "theme_color": "#ff6600",
+  "orientation": "portrait",
+  "icons": []
+}

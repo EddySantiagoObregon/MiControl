@@ -1,0 +1,58 @@
+<ion-content class="register-content">
+  <div class="register-container">
+    <div class="register-header">
+      <ion-icon name="arrow-back-outline" class="back-icon" (click)="volver()"></ion-icon>
+      <ion-icon name="clipboard-outline" class="app-logo"></ion-icon>
+      <h1 class="app-name">MiControl</h1>
+    </div>
+
+    <div class="register-form">
+      <h2 class="register-title">Registrarme</h2>
+
+      <ion-item class="input-item">
+        <ion-label position="stacked">Nombre Completo</ion-label>
+        <ion-input
+          type="text"
+          [(ngModel)]="nombre"
+          placeholder="Nombre Completo"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input
+          type="email"
+          [(ngModel)]="email"
+          placeholder="Email"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="contrasena"
+          placeholder="Contraseña"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="stacked">Confirmar Contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="confirmarContrasena"
+          placeholder="Confirmar Contraseña"
+        ></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="register-button" (click)="registrar()">
+        Registrarme
+      </ion-button>
+
+      <p class="login-link" (click)="volver()">
+        ¿Ya tienes cuenta? Inicia sesión
+      </p>
+    </div>
+  </div>
+</ion-content>
+

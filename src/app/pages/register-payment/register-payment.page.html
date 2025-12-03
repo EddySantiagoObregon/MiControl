@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registrar pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="register-payment-content">
+  <div class="register-payment-container">
+    <div class="payment-header">
+      <ion-icon name="clipboard-outline" class="payment-icon"></ion-icon>
+      <h2 class="payment-title">Registrar pago</h2>
+    </div>
+
+    <div class="payment-form">
+      <h3 class="section-label">SELECCION TIPO DE PAGO</h3>
+      
+      <div class="tipo-pago-buttons">
+        <ion-button 
+          [class.selected]="tipoPago === 'HOGAR'"
+          fill="outline" 
+          class="tipo-pago-btn"
+          (click)="seleccionarTipoPago('HOGAR')">
+          HOGAR
+        </ion-button>
+        
+        <ion-button 
+          [class.selected]="tipoPago === 'CREDITO HIPOTECARIO'"
+          fill="outline" 
+          class="tipo-pago-btn"
+          (click)="seleccionarTipoPago('CREDITO HIPOTECARIO')">
+          CREDITO HIPOTECARIO
+        </ion-button>
+
+        <ion-button 
+          [class.selected]="tipoPago === 'CREDITO CARRO'"
+          fill="outline" 
+          class="tipo-pago-btn"
+          (click)="seleccionarTipoPago('CREDITO CARRO')">
+          CREDITO CARRO
+        </ion-button>
+      </div>
+
+      <div class="form-field">
+        <label class="field-label">MONTO DEUDA</label>
+        <ion-item class="input-item">
+          <ion-input
+            type="number"
+            [(ngModel)]="montoDeuda"
+            placeholder="$0"
+            readonly
+          ></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-field">
+        <label class="field-label">TOTAL PAGADO</label>
+        <ion-item class="input-item">
+          <ion-input
+            type="number"
+            [(ngModel)]="totalPagado"
+            placeholder="$0"
+          ></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-field">
+        <label class="field-label">DESCRIPCIÓN (Opcional)</label>
+        <ion-item class="input-item">
+          <ion-textarea
+            [(ngModel)]="descripcion"
+            placeholder="Agregar descripción..."
+            rows="3"
+          ></ion-textarea>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" class="register-btn" (click)="registrar()">
+        REGISTRAR
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+

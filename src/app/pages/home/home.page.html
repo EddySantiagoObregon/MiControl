@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>MENÚ PRINCIPAL</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="verConfiguracion()">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content">
+  <div class="home-container">
+    <!-- User Info Section -->
+    <div class="user-info">
+      <ion-avatar class="user-avatar">
+        <img src="assets/images/icons/avatar-usuario.png" alt="Avatar" />
+      </ion-avatar>
+      <div class="user-details">
+        <h2 class="user-name">{{ userName || 'Usuario' }}</h2>
+        <p class="user-email">{{ userEmail || 'usuario@ejemplo.com' }}</p>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+      <ion-card class="summary-card">
+        <ion-card-content>
+          <ion-icon name="document-text-outline" class="card-icon"></ion-icon>
+          <h3 class="card-value">{{ formatCurrency(gastoDiario) }}</h3>
+          <p class="card-label">Gasto diario</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="summary-card">
+        <ion-card-content>
+          <ion-icon name="document-text-outline" class="card-icon"></ion-icon>
+          <h3 class="card-value">{{ pagosPendientes }}</h3>
+          <p class="card-label">Pagos pendientes</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="summary-card">
+        <ion-card-content>
+          <ion-icon name="document-text-outline" class="card-icon"></ion-icon>
+          <h3 class="card-value">{{ formatCurrency(gastosFecha) }}</h3>
+          <p class="card-label">Gastos a la fecha</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <ion-button expand="block" fill="clear" class="action-btn" (click)="registrarPago()">
+        Registrar pago
+      </ion-button>
+      <ion-button expand="block" fill="clear" class="action-btn" (click)="crearItem()">
+        Crear nuevo item
+      </ion-button>
+    </div>
+
+    <!-- Pending Payments -->
+    <div class="pending-section" *ngIf="pendingPayments.length > 0">
+      <h3 class="section-title">Ver pagos pendientes</h3>
+      <div class="pending-scroll">
+        <ion-card class="pending-card" *ngFor="let payment of pendingPayments.slice(0, 3)">
+          <img [src]="getCategoryImage(payment.categoria)" [alt]="payment.categoria" />
+          <ion-card-content>
+            <h4>{{ payment.categoria }}</h4>
+            <p class="payment-amount">{{ formatCurrency(payment.monto) }}</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Statistics Chart -->
+    <div class="statistics-section">
+      <div class="statistics-header">
+        <h3 class="section-title">Estadística</h3>
+        <ion-button fill="clear" size="small" (click)="verReportes()">
+          Ver todos
+        </ion-button>
+      </div>
+      <div class="chart-container">
+        <canvas #chartCanvas></canvas>
+      </div>
+    </div>
+  </div>
+</ion-content>

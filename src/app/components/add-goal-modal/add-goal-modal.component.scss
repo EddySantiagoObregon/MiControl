@@ -1,0 +1,22 @@
+.modal-content {
+  --background: #f5f5f0;
+}
+
+.modal-container {
+  padding: 20px;
+}
+
+ion-item {
+  --background: #ffffff;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.save-button {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+  margin-top: 20px;
+  height: 50px;
+  font-weight: bold;
+}
+
